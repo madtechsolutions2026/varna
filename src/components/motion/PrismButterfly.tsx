@@ -61,7 +61,7 @@ export function PrismButterfly() {
         transition={{ duration: 0.15, ease: "linear" }}
         className="drop-shadow-[0_14px_22px_rgba(31,47,61,0.22)]"
       >
-        <svg viewBox="0 0 140 120" className="h-12 w-14 sm:h-16 sm:w-20 lg:h-20 lg:w-24" fill="none">
+        <svg viewBox="0 0 140 120" className="h-20 w-24 sm:h-24 sm:w-28 lg:h-28 lg:w-32" fill="none">
           <defs>
             <linearGradient id="wing-orange" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFC20E" />

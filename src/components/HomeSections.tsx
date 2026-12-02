@@ -180,17 +180,6 @@ export function HomeSections() {
               </Link>
             </div>
           </div>
-
-          {/* Mobile Uncropped 3D Molecular Showcase */}
-          <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl md:hidden">
-            <Image
-              src="/banners/banner-dna-white.webp"
-              alt="3D molecular lattice wave in Varna Chems spectrum colors"
-              fill
-              priority
-              className="object-contain contrast-[1.08] saturate-[1.15]"
-            />
-          </div>
         </div>
       </section>
 
