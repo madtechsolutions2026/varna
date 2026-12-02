@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Varna Chems — Brand Spectrum Tokens
+   Sampled directly from /public/brand/logo.png:
+   - #F0A000 / #F7941D (Orange/Yellow)
+   - #70C000 / #7AB929 (Green)
+   - #0090D0 / #0093D8 (Blue)
+   - #C00060 / #C2185B (Magenta)
+   - #F04000 / #E8412C (Red-Orange)
+   - #6A3F9A (Purple)
+   - #1F2F3D (Ink Dark Teal)
+   ========================================================================== */
+:root {
+  --c-orange: #f7941d;
+  --c-yellow: #ffc20e;
+  --c-green: #7ab929;
+  --c-blue: #0093d8;
+  --c-red: #e8412c;
+  --c-magenta: #c2185b;
+  --c-purple: #6a3f9a;
+  --ink: #1f2f3d;
+  --ink-muted: #526373;
+  --paper: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading), system-ui, -apple-system, sans-serif;
+}
+
+.spectrum-bar {
+  background: linear-gradient(
+    90deg,
+    var(--c-orange) 0%,
+    var(--c-yellow) 16%,
+    var(--c-green) 34%,
+    var(--c-blue) 52%,
+    var(--c-purple) 70%,
+    var(--c-magenta) 86%,
+    var(--c-red) 100%
+  );
+}
+
+/* Soft vision shimmer */
+@keyframes vision-shimmer {
+  0% {
+    background-position: -200% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.vision-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--c-magenta) 0%,
+    #e8412c 25%,
+    var(--c-magenta) 50%,
+    #6a3f9a 75%,
+    var(--c-magenta) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vision-shimmer 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-shimmer {
+    animation: none;
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: var(--c-magenta);
+  }
+}
+
+/* Hide default cursor on desktop when custom atom cursor is active */
+@media (pointer: fine) {
+  body.has-atom-cursor,
+  body.has-atom-cursor a,
+  body.has-atom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Smooth continuous right-to-left marquee for Featured Products */
+@keyframes marquee-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-rtl {
+  display: flex;
+  width: max-content;
+  animation: marquee-rtl 38s linear infinite;
+}
+
+.animate-marquee-rtl:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-rtl {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+}
