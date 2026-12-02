@@ -127,11 +127,12 @@ export function HomeSections() {
          =================================================================== */}
       <section
         ref={heroRef}
-        className="relative flex min-h-[82vh] w-full items-center overflow-hidden bg-white text-[var(--ink)]"
+        className="relative flex flex-col justify-center overflow-hidden bg-white text-[var(--ink)] md:min-h-[82vh]"
       >
+        {/* Desktop Full-Bleed 3D Molecular Background */}
         <motion.div
           style={prefersReduced ? undefined : { y: heroParallaxY }}
-          className="absolute inset-0"
+          className="absolute inset-0 hidden md:block"
         >
           <Image
             src="/banners/banner-dna-white.webp"
@@ -142,16 +143,16 @@ export function HomeSections() {
           />
         </motion.div>
 
-        {/* Left-only White Readability Scrim — keeps right 3D molecule 100% sharp & vibrant */}
+        {/* Left-only White Readability Scrim (Desktop) */}
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-white via-white/85 to-transparent lg:w-3/5"
+          className="absolute inset-y-0 left-0 hidden w-full bg-gradient-to-r from-white via-white/85 to-transparent md:block lg:w-3/5"
         />
 
         {/* Interactive molecule canvas */}
         <MoleculeCanvas />
 
-        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+        <div className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-12 pb-6 sm:px-6 md:py-20 lg:px-8">
           <div className="max-w-2xl">
             <h1 className="text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
               <WordReveal
@@ -163,7 +164,7 @@ export function HomeSections() {
 
             <TypingTagline text={SITE_INFO.tagline} />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-7 flex flex-wrap items-center gap-3.5">
               <Link
                 href="/products"
                 className="inline-flex items-center gap-2 rounded-xl bg-[var(--c-blue)] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition-transform hover:-translate-y-0.5"
@@ -178,6 +179,17 @@ export function HomeSections() {
                 <span>Request a Quote</span>
               </Link>
             </div>
+          </div>
+
+          {/* Mobile Uncropped 3D Molecular Showcase */}
+          <div className="relative mt-6 aspect-[16/9] w-full overflow-hidden rounded-2xl md:hidden">
+            <Image
+              src="/banners/banner-dna-white.webp"
+              alt="3D molecular lattice wave in Varna Chems spectrum colors"
+              fill
+              priority
+              className="object-contain contrast-[1.08] saturate-[1.15]"
+            />
           </div>
         </div>
       </section>

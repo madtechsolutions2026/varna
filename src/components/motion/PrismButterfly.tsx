@@ -35,12 +35,12 @@ export function PrismButterfly() {
   const scrollX = useTransform(
     smoothScroll,
     [0, 0.2, 0.4, 0.6, 0.8, 1],
-    ["80vw", "16vw", "82vw", "20vw", "76vw", "48vw"]
+    ["72vw", "12vw", "74vw", "16vw", "70vw", "44vw"]
   );
   const scrollY = useTransform(
     smoothScroll,
     [0, 0.25, 0.5, 0.75, 1],
-    ["18vh", "36vh", "22vh", "44vh", "26vh"]
+    ["14vh", "32vh", "20vh", "40vh", "24vh"]
   );
   const scrollRotate = useTransform(
     smoothScroll,
@@ -54,14 +54,14 @@ export function PrismButterfly() {
     <motion.div
       aria-hidden="true"
       style={{ x: scrollX, y: scrollY, rotate: scrollRotate, perspective: 600 }}
-      className="pointer-events-none fixed left-0 top-0 z-30 hidden lg:block"
+      className="pointer-events-none fixed left-0 top-0 z-30"
     >
       <motion.div
         animate={{ x: ambient.x, y: ambient.y, rotate: ambient.rot }}
         transition={{ duration: 0.15, ease: "linear" }}
         className="drop-shadow-[0_14px_22px_rgba(31,47,61,0.22)]"
       >
-        <svg viewBox="0 0 140 120" className="h-20 w-24" fill="none">
+        <svg viewBox="0 0 140 120" className="h-12 w-14 sm:h-16 sm:w-20 lg:h-20 lg:w-24" fill="none">
           <defs>
             <linearGradient id="wing-orange" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stopColor="#FFC20E" />

@@ -13,17 +13,17 @@ export const metadata: Metadata = {
 export default function OurPhilosophyPage() {
   return (
     <div className="relative overflow-hidden bg-white">
-      <section className="relative overflow-hidden border-b border-slate-100 bg-white py-20">
+      <section className="relative overflow-hidden border-b border-slate-100 bg-white py-12 md:py-20">
         <Image
           src="/banners/bg-philosophy.webp"
           alt="3D botanical molecular double helix on white"
           fill
           priority
-          className="object-cover object-right contrast-[1.05]"
+          className="hidden object-cover object-right contrast-[1.05] md:block"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-y-0 left-0 w-full bg-gradient-to-r from-white via-white/95 to-transparent lg:w-3/5"
+          className="absolute inset-y-0 left-0 hidden w-full bg-gradient-to-r from-white via-white/95 to-transparent md:block lg:w-3/5"
         />
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-xl">
