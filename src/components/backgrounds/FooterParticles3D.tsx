@@ -91,7 +91,7 @@ export function FooterParticles3D() {
             ctx.beginPath();
             ctx.moveTo(a.sx, a.sy);
             ctx.lineTo(b.sx, b.sy);
-            ctx.strokeStyle = `rgba(148, 163, 184, ${(1 - dist / 130) * 0.22})`;
+            ctx.strokeStyle = `rgba(31, 47, 61, ${(1 - dist / 130) * 0.15})`;
             ctx.lineWidth = 0.9;
             ctx.stroke();
           }
@@ -109,10 +109,10 @@ export function FooterParticles3D() {
           pt.sr
         );
         grad.addColorStop(0, "#FFFFFF");
-        grad.addColorStop(0.45, pt.color);
-        grad.addColorStop(1, "rgba(15, 23, 42, 0.2)");
+        grad.addColorStop(0.5, pt.color);
+        grad.addColorStop(1, "rgba(0, 147, 216, 0.15)");
 
-        ctx.globalAlpha = pt.alpha;
+        ctx.globalAlpha = pt.alpha * 0.65;
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, pt.sr, 0, Math.PI * 2);
         ctx.fillStyle = grad;

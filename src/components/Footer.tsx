@@ -14,7 +14,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="relative overflow-hidden bg-gradient-to-b from-[#0E1A26] to-[#081018] text-white">
+      <footer className="relative overflow-hidden border-t border-slate-200 bg-gradient-to-b from-[#F8FAFC] to-white text-[var(--ink)]">
         <div className="h-[3px] w-full spectrum-bar" />
 
         {/* 3D Moving Molecular Particles */}
@@ -24,29 +24,26 @@ export function Footer() {
           <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-12">
             {/* Brand Column with Logo */}
             <div className="lg:col-span-4">
-              <Link
-                href="/"
-                className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 shadow-md"
-              >
+              <Link href="/" className="inline-flex items-center">
                 <Image
                   src="/brand/logo.png"
                   alt="Varna Chems logo"
-                  width={136}
-                  height={64}
-                  className="h-10 w-auto object-contain"
+                  width={144}
+                  height={68}
+                  className="h-12 w-auto object-contain"
                 />
               </Link>
-              <p className="mt-4 text-sm font-medium text-slate-200 leading-relaxed">
+              <p className="mt-4 text-sm font-semibold text-[var(--ink)] leading-relaxed">
                 {SITE_INFO.tagline}
               </p>
-              <p className="mt-2 text-xs text-slate-400 leading-relaxed">
+              <p className="mt-2 text-xs text-[var(--ink-muted)] leading-relaxed">
                 {SITE_INFO.vision}
               </p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <a
                   href={SITE_INFO.downloads.pdf}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--c-magenta)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--c-magenta)] px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:opacity-95"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span>Catalog PDF</span>
@@ -54,7 +51,7 @@ export function Footer() {
                 <a
                   href={SITE_INFO.downloads.excel}
                   download
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#16834A] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#16834A] px-3 py-1.5 text-xs font-semibold text-white shadow-xs hover:opacity-95"
                 >
                   <FileSpreadsheet className="h-3.5 w-3.5" />
                   <span>Catalog Excel</span>
@@ -64,10 +61,10 @@ export function Footer() {
 
             {/* Quick Links */}
             <div className="lg:col-span-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 Navigation
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-slate-300">
+              <ul className="mt-4 space-y-2.5 text-sm font-medium text-[var(--ink-muted)]">
                 <li><Link href="/" className="hover:text-[var(--c-blue)]">Home</Link></li>
                 <li><Link href="/our-philosophy" className="hover:text-[var(--c-blue)]">Our Philosophy</Link></li>
                 <li><Link href="/products" className="hover:text-[var(--c-blue)]">Products</Link></li>
@@ -79,31 +76,31 @@ export function Footer() {
 
             {/* Locations */}
             <div className="lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 Hyderabad Facilities
               </h4>
               <div className="mt-4 space-y-3">
-                <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
+                <div className="rounded-xl border border-slate-200 bg-white/90 p-3.5 shadow-xs backdrop-blur-xs">
                   <div className="flex gap-2">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--c-orange)]" />
                     <div>
-                      <p className="text-xs font-bold text-white">
+                      <p className="text-xs font-bold text-[var(--ink)]">
                         {SITE_INFO.addresses.registered.title}
                       </p>
-                      <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                      <p className="mt-1 text-xs text-[var(--ink-muted)] leading-relaxed">
                         {SITE_INFO.addresses.registered.lines.join(" ")}
                       </p>
                     </div>
                   </div>
                 </div>
-                <div className="rounded-xl border border-white/10 bg-white/5 p-3.5 backdrop-blur-xs">
+                <div className="rounded-xl border border-slate-200 bg-white/90 p-3.5 shadow-xs backdrop-blur-xs">
                   <div className="flex gap-2">
                     <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--c-green)]" />
                     <div>
-                      <p className="text-xs font-bold text-white">
+                      <p className="text-xs font-bold text-[var(--ink)]">
                         {SITE_INFO.addresses.manufacturing.title}
                       </p>
-                      <p className="mt-1 text-xs text-slate-300 leading-relaxed">
+                      <p className="mt-1 text-xs text-[var(--ink-muted)] leading-relaxed">
                         {SITE_INFO.addresses.manufacturing.lines.join(" ")}
                       </p>
                     </div>
@@ -114,15 +111,15 @@ export function Footer() {
 
             {/* Direct Desk */}
             <div className="lg:col-span-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-[var(--ink-muted)]">
                 Direct Desk
               </h4>
-              <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs space-y-3 text-sm text-slate-300">
+              <div className="mt-4 space-y-3 rounded-xl border border-slate-200 bg-white/90 p-4 text-sm text-[var(--ink-muted)] shadow-xs backdrop-blur-xs">
                 {SITE_INFO.phones.map((ph) => (
                   <a
                     key={ph}
                     href={`tel:${ph.replace(/\s+/g, "")}`}
-                    className="flex items-center gap-2 hover:text-white"
+                    className="flex items-center gap-2 font-medium text-[var(--ink)] hover:text-[var(--c-blue)]"
                   >
                     <Phone className="h-4 w-4 text-[var(--c-blue)]" />
                     <span>{ph}</span>
@@ -130,7 +127,7 @@ export function Footer() {
                 ))}
                 <a
                   href={`mailto:${SITE_INFO.email}`}
-                  className="flex items-center gap-2 hover:text-white"
+                  className="flex items-center gap-2 font-medium text-[var(--ink)] hover:text-[var(--c-magenta)]"
                 >
                   <Mail className="h-4 w-4 text-[var(--c-magenta)]" />
                   <span>{SITE_INFO.email}</span>
@@ -139,7 +136,7 @@ export function Footer() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-slate-950 transition-transform hover:-translate-y-0.5"
+                  className="mt-2 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-3.5 py-2.5 text-xs font-bold text-slate-950 shadow-xs transition-transform hover:-translate-y-0.5"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp Enquiry
@@ -148,8 +145,8 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
-            <p>{SITE_INFO.copyright}</p>
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-6 text-xs text-[var(--ink-muted)] sm:flex-row">
+            <p className="font-medium text-[var(--ink)]">{SITE_INFO.copyright}</p>
             <p>Specialty Chemicals • Fine Chemicals • Custom Synthesis</p>
           </div>
         </div>
