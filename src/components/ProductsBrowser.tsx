@@ -22,6 +22,7 @@ import {
   PRODUCT_INDUSTRIES,
   ProductRecord,
 } from "@/lib/products";
+import { loadCustomProducts } from "@/lib/customProducts";
 import { SITE_INFO } from "@/data/siteContent";
 import { useQuoteCart } from "./QuoteCartContext";
 
@@ -61,6 +62,16 @@ export function ProductsBrowser() {
   const [sortAZ, setSortAZ] = useState<"asc" | "desc">("asc");
   const [page, setPage] = useState(1);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [customProducts, setCustomProducts] = useState<ProductRecord[]>([]);
+
+  useEffect(() => {
+    setCustomProducts(loadCustomProducts());
+  }, []);
+
+  const combinedProducts = useMemo(
+    () => [...customProducts, ...ALL_PRODUCTS],
+    [customProducts]
+  );
 
   // Debounce search input (180ms)
   useEffect(() => {
@@ -98,18 +109,18 @@ export function ProductsBrowser() {
 
   const fuse = useMemo(
     () =>
-      new Fuse(ALL_PRODUCTS, {
+      new Fuse(combinedProducts, {
         keys: ["name", "casNumber", "formula", "category", "applications"],
         threshold: 0.32,
         ignoreLocation: true,
       }),
-    []
+    [combinedProducts]
   );
 
   const filtered = useMemo(() => {
     let list: ProductRecord[] = debouncedQuery.trim()
       ? fuse.search(debouncedQuery.trim()).map((r) => r.item)
-      : ALL_PRODUCTS;
+      : combinedProducts;
 
     if (category !== "All") {
       list = list.filter((p) => p.category === category);
@@ -301,7 +312,7 @@ export function ProductsBrowser() {
             animate={{ opacity: 1, y: 0 }}
             className="text-sm font-semibold text-[var(--ink)]"
           >
-            Showing {filtered.length} of {ALL_PRODUCTS.length} products
+            Showing {filtered.length} of {combinedProducts.length} products
           </motion.p>
 
           {items.length > 0 && (

@@ -71,6 +71,7 @@ export function Footer() {
                 <li><Link href="/custom-synthesis" className="hover:text-[var(--c-blue)]">Custom Synthesis</Link></li>
                 <li><Link href="/capabilities" className="hover:text-[var(--c-blue)]">Capabilities</Link></li>
                 <li><Link href="/contact" className="hover:text-[var(--c-blue)]">Contact</Link></li>
+                <li><Link href="/admin" className="font-semibold text-[var(--c-blue)] hover:underline">Admin Demo</Link></li>
               </ul>
             </div>
 
